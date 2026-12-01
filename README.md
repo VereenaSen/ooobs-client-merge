@@ -1,5 +1,21 @@
 # Объединение клиентов CRM и 1С
 
+## Streamlit Community Cloud
+
+Приложение загружает CRM и 1С по кнопке, показывает клиентов и статистику и скачивает JSON в формате API. Оно использует ту же обработку данных, что и HTTP-маршрут.
+
+1. В [Streamlit Community Cloud](https://share.streamlit.io/) выберите **Create app** и укажите репозиторий `VereenaSen/ooobs-client-merge`, ветку `main` и файл `streamlit_app.py`.
+2. В **Advanced settings → Secrets** добавьте строку ниже, заменив значение на токен источников.
+3. Нажмите **Deploy**. После запуска нажмите **Загрузить и объединить**.
+
+```toml
+OOOBS_API_TOKEN = "вставьте_токен"
+```
+
+Для локального запуска Streamlit установите зависимости командой `python -m pip install -r requirements.txt`. Сохраните токен в `.streamlit/secrets.toml` или укажите переменную окружения `OOOBS_API_TOKEN`. Запустите `python -m streamlit run streamlit_app.py`. Зависимости включают Node.js для обработчика.
+
+## HTTP API
+
 GET /api/clients и GET / возвращают одинаковый JSON с полями clients и stats.
 
 Для локального запуска нужен Node.js 22 или новее. Задайте токен в переменной окружения OOOBS_API_TOKEN и выполните `npm start`. По умолчанию приложение слушает порт 3000. Контрольные проверки запускаются через `npm test`.
